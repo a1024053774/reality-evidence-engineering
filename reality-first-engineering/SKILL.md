@@ -77,8 +77,8 @@ After `PASS`, derive the smallest implementation plan and use normal testing. Wh
 spans layers (storage, domain logic, API, UI), the first step is a **tracer bullet**: one thin
 slice through every layer, run through the real entry point, kept as production code and then
 widened. Do not finish one layer before the next exists. At completion,
-invoke `design-integrity-review` only when its structural-risk route applies; evaluation or
-generation surfaces go through its single behavioral-acceptance route. Neither reviewer
+run the `design-integrity-review` self-check only when its structural-risk route applies; evaluation or
+generation surfaces go through its single behavioral-acceptance route. Neither review
 replaces this gate or creates another ledger.
 
 The honest result may be a stop. A clean `BLOCKED`/`INCOMPLETE` with a precise next probe is

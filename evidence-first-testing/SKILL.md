@@ -54,6 +54,29 @@ creating a test fixture is allowed when it does not repair or bypass the claim.
 When a task plan or status mechanism exists, leave implementation pending in that record until
 the evidence step is complete.
 
+## Review findings
+
+A finding from a review is a defect claim. Before changing code for it, reproduce it as a
+focused red signal under the gate above. If it does not reproduce, answer with that evidence
+instead of patching. If it falls under a non-goal or outside the task, record it as separate
+work instead of fixing it in this change.
+
+## Ordering contracts
+
+Use this when the contract itself is the order in which several asynchronous sources change the
+same state, and either the same class of ordering defect appears a second time or a wrong order
+would grant unauthorized execution, repeat a side effect, or lose data:
+
+1. Write the invariants first: the properties that every order must keep.
+2. Search a small scope systematically: each event 0 to 2 times, with a timeout treated as an
+   event that can happen at any point instead of a real duration. When the logic is a pure state
+   transition, `(state, event) -> (state, effects)`, enumerate every order within that bound;
+   otherwise run seeded random schedules over the real module, replacing I/O only at its boundary.
+3. Turn each counterexample order into a regression test that keeps its sequence or seed.
+
+This is an isolated test of the ordering logic; the real entry point still needs its own run.
+The number of review rounds is not coverage.
+
 ## Validate the test itself
 
 When adding or changing tests:
