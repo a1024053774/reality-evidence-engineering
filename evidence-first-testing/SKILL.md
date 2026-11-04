@@ -40,10 +40,12 @@ For bug fixes, regression tests, and behavior changes with a testable contract, 
 2. Run the focused signal against the current code and record the red-state result.
 3. Make the smallest justified implementation change.
 4. Re-run the same signal and confirm it turns green.
-5. Run the smallest broader suite or check that is required by the repository, the user, or
-   a still-credible failure category. Broaden only when the changed contract, boundary, or
-   failure mode requires it; do not use a fixed test count or line-count comparison as a
-   substitute for evidence.
+5. Run the tests that cover the change, and any broader check the repository, the user, or a
+   still-credible failure category requires. Run the full suite at the integration point, or
+   when the change touches a surface many tests depend on; when CI runs it on the pull request,
+   that run is the integration point. A full-suite pass shows that existing behavior did not
+   regress, not that the change works. Do not use a fixed test count or line-count comparison
+   as a substitute for evidence.
 
 Do not begin the implementation step until a focused signal exists. A bug fix requires
 defect-specific red-state evidence; a new behavior may use an expected-red contract test.
@@ -60,6 +62,11 @@ A finding from a review is a defect claim. Before changing code for it, reproduc
 focused red signal under the gate above. If it does not reproduce, answer with that evidence
 instead of patching. If it falls under a non-goal or outside the task, record it as separate
 work instead of fixing it in this change.
+
+- A finding that names a class covers every instance: reproduce one, then fix all of them in
+  this change, not only the line the review pointed at.
+- A finding tagged `[pre-existing]` was not introduced by this change: record it as separate
+  work; it does not block this change.
 
 ## Ordering contracts
 
@@ -78,6 +85,13 @@ This is an isolated test of the ordering logic; the real entry point still needs
 The number of review rounds is not coverage.
 
 ## Validate the test itself
+
+Tests come in two kinds. Development tests are yours to add, change, or delete under the rules
+below. Acceptance tests are written from the requirement before implementation, confirmed by
+the user, and frozen while you implement: the paths under `## Acceptance surfaces` in the
+repository's `REVIEW.md`, or, without it, under an evaluation directory such as `eval`,
+`benchmark`, or `golden`. Do not edit one to make it pass. If you believe one is wrong, stop
+and report it; changing it changes the requirement.
 
 When adding or changing tests:
 
@@ -113,8 +127,9 @@ Report:
 - **Focused signal:** command or procedure and the input;
 - **Before change:** red result and why it is the expected failure;
 - **Change:** the smallest behavior change made;
-- **After change:** green result from the same signal;
-- **Broader checks:** the relevant suite or check and its result;
+- **After change:** green result from the same signal; this is the evidence that the change works;
+- **No regression:** the broader suite or check and its result, or that CI runs it; a full-suite
+  pass belongs here, never as evidence that the change works;
 - **Limitations:** missing reproduction, unsafe counterfactual, or environment constraint.
 
 State limitations plainly when the original failure could not be reproduced.

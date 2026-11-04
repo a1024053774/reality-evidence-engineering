@@ -24,10 +24,12 @@ documentation/formatting-only work.
    define one falsifiable experiment with real inputs, a pass condition, a failure condition, a
    stop condition, an owner, and an evidence location. Test the highest-impact unknowns first;
    stop once the decision is determined instead of building the whole system to discover it.
-4. **Gate the direction.** Return `PASS` only when the architecture or plan follows from the
-   available evidence.
-   - `BLOCKED`: a decisive input, authority, or probe is unavailable, or the evidence disproves
-     the proposed direction; no safe direction can be chosen.
+4. **Gate the direction.** Each result says what earns it:
+   - `PASS`: the architecture or plan follows from the evidence gathered here;
+   - `NO_GO`: the evidence disproves the proposed direction; report it with that evidence and
+     propose another direction or stop;
+   - `BLOCKED`: a decisive input, authority, or probe is unavailable, so no safe direction can
+     be chosen yet; name what would unblock it;
    - `INCOMPLETE`: evidence exists but is partial or ambiguous; narrow to verified work or
      report what remains, and never silently treat it as `PASS`.
    Do not cover the gap with a fallback, compatibility path, mock-only branch, or speculative
@@ -60,7 +62,7 @@ direction is proposed.
 ## Required brief
 
 ```text
-REALITY GATE: PASS | BLOCKED | INCOMPLETE
+REALITY GATE: PASS | NO_GO | BLOCKED | INCOMPLETE
 GOAL / NON-GOALS:
 DECISION:
 OBSERVED:
@@ -77,9 +79,9 @@ After `PASS`, derive the smallest implementation plan and use normal testing. Wh
 spans layers (storage, domain logic, API, UI), the first step is a **tracer bullet**: one thin
 slice through every layer, run through the real entry point, kept as production code and then
 widened. Do not finish one layer before the next exists. At completion,
-run the `design-integrity-review` self-check only when its structural-risk route applies; evaluation or
+run `design-integrity-review` only when its structural-risk route applies; evaluation or
 generation surfaces go through its single behavioral-acceptance route. Neither review
 replaces this gate or creates another ledger.
 
-The honest result may be a stop. A clean `BLOCKED`/`INCOMPLETE` with a precise next probe is
-better than a polished implementation of an unverified premise.
+The honest result may be a stop. A clean `NO_GO`, `BLOCKED`, or `INCOMPLETE` with a precise
+next probe is a good result, better than a polished implementation of an unverified premise.

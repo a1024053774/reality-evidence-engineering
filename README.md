@@ -13,20 +13,31 @@ Evidence-First 也不会用固定测试数量或代码长度限制真实覆盖�
 
 | Skill | 核心问题 | 主要产物 |
 | --- | --- | --- |
-| `reality-first-engineering` | 方向是否被事实支持？ | `PASS`、`BLOCKED` 或 `INCOMPLETE` 的现实门 brief |
+| `reality-first-engineering` | 方向是否被事实支持？ | `PASS`、`NO_GO`、`BLOCKED` 或 `INCOMPLETE` 的现实门 brief |
 | `evidence-first-testing` | 改动是否被反事实和测试证明？ | 修复前红态、修复后绿态及限制说明 |
 
 推荐的工作顺序是：
 
 1. 先用 Reality-First 识别会改变方案的事实和未知，并运行最小可证伪 probe。
 2. 方向通过后，再用 Evidence-First 建立聚焦的红态或契约测试。
-3. 做最小实现，重跑同一个信号，再运行必要的更广检查。
+3. 做最小实现，重跑同一个信号，再运行必要的更广检查；全量测试放在合入点，仓库有 CI 时交给 CI。
 4. 如果反事实、外部输入或独立 oracle 不可得，明确报告证据不完整，不用更多抽象或
    mock-only 分支掩盖它。
 
 新需求的测试可以在实现前预期失败；这表示契约尚未实现，不应被误报成已经复现的旧缺陷。
 
 ## 本次更新
+
+2026-11-04：
+
+- Reality-First 把“证据否定了方向”从 `BLOCKED` 拆成 `NO_GO`；每个状态词先写怎样才能得到它。
+- Evidence-First 区分开发测试和验收测试：验收测试在实现过程中冻结（以仓库 `REVIEW.md` 的
+  `## Acceptance surfaces` 为准），认为它错了就停下报告。
+- 全量测试放在合入点，或改到很多测试依赖的共享面时再跑；CI 会跑时本地不重复。证据报告分开写
+  “改动生效”和“没有回归”两行，全量通过只能写在第二行。
+- 审查结论标出类别时整类修完；标 `[pre-existing]` 的问题单独开票，不阻断本次改动。
+
+更早：
 
 - Reality-First 将已有的 `project-map`（或等价项目账本）视为唯一持久事实源；同一
   决策批次只运行一次 Reality Gate，后续迭代只有在新证据改变方向时才重开。
