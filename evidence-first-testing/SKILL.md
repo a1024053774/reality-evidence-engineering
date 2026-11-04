@@ -41,7 +41,8 @@ For bug fixes, regression tests, and behavior changes with a testable contract, 
 3. Make the smallest justified implementation change.
 4. Re-run the same signal and confirm it turns green.
 5. Run the tests that cover the change, and any broader check the repository, the user, or a
-   still-credible failure category requires. Run the full suite at the integration point, or
+   still-credible failure category requires. Broaden further only when the changed contract,
+   boundary, or failure mode requires it. Run the full suite at the integration point, or
    when the change touches a surface many tests depend on; when CI runs it on the pull request,
    that run is the integration point. A full-suite pass shows that existing behavior did not
    regress, not that the change works. Do not use a fixed test count or line-count comparison
