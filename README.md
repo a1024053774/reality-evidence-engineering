@@ -28,6 +28,13 @@ Evidence-First 也不会用固定测试数量或代码长度限制真实覆盖�
 
 ## 本次更新
 
+2026-12-23：
+
+- Reality-First 停用，不再推荐安装：很少被用到，它的核心要求（动手前写清会改变方案的未知）
+  已经写在使用者的全局指令里。文件保留，下面的介绍仍可查阅。
+- Evidence-First 收窄触发：只在原因不明、偶发或难复现、要复现审查结论，或者需要证明修复或测试有效时使用；
+  原因已经清楚的常规修复不再触发。正文的规则没有变。
+
 2026-11-04：
 
 - Reality-First 把“证据否定了方向”从 `BLOCKED` 拆成 `NO_GO`；每个状态词先写怎样才能得到它。
@@ -59,7 +66,7 @@ Evidence-First 也不会用固定测试数量或代码长度限制真实覆盖�
 
 ## 安装
 
-克隆仓库后，把两个 Skill 链接到中心目录 `~/.agents/skills`。Codex、Cursor、Gemini CLI 和
+克隆仓库后，把 `evidence-first-testing` 链接到中心目录 `~/.agents/skills`。Codex、Cursor、Gemini CLI 和
 Factory 会直接读取这里；Claude Code 只读自己的目录，再从那里链接一次：
 
 ```bash
@@ -67,7 +74,7 @@ git clone git@github.com:a1024053774/reality-evidence-engineering.git
 cd reality-evidence-engineering
 
 mkdir -p "$HOME/.agents/skills" "$HOME/.claude/skills"
-for skill in evidence-first-testing reality-first-engineering; do
+for skill in evidence-first-testing; do
   ln -s "$PWD/$skill" "$HOME/.agents/skills/$skill"
   ln -s "$HOME/.agents/skills/$skill" "$HOME/.claude/skills/$skill"
 done

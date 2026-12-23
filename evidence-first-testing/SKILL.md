@@ -1,6 +1,6 @@
 ---
 name: evidence-first-testing
-description: Preserve failure evidence and prove that tests detect the behavior they claim to cover. Use for bug fixes, regression coverage, test changes, flaky-test investigation, and behavior changes with a concrete acceptance contract; do not use for documentation-only or formatting-only work.
+description: Preserve failure evidence and prove that a fix works and that its test detects the defect. Use when the cause of a bug is unknown, when a failure is flaky or hard to reproduce, when a review finding needs a reproduction, or when a fix or test must be proven to work. Do not use for a routine fix whose cause is already clear, or for documentation-only or formatting-only work.
 ---
 
 # Evidence-First Testing
